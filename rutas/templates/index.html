@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Rutas BFS</title>
+
+    <style>
+        body {
+            background-color: #ffe6f0;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 40px;
+        }
+
+        form {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            display: inline-block;
+        }
+
+        input {
+            padding: 8px;
+            margin: 5px;
+            border: 1px solid #ff99cc;
+            border-radius: 5px;
+        }
+
+        button {
+            padding: 8px 15px;
+            border: none;
+            background-color: #ff66b2;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .resultado {
+            margin-top: 15px;
+            color: #cc0066;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Buscar ruta</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+        <input type="text" name="inicio" placeholder="Inicio">
+        <input type="text" name="destino" placeholder="Destino">
+        <br>
+        <button type="submit">Buscar</button>
+    </form>
+
+    {% if resultado %}
+        <div class="resultado">
+            {{ resultado }}
+        </div>
+    {% endif %}
+
+</body>
+</html>
